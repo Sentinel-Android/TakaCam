@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+  <Product
+      Id="*"
+      Name="TakaCam"
+      Language="1033"
+      Version="1.1.31"
+      Manufacturer="Aditusan"
+      UpgradeCode="{D5E43B1C-CA24-4D7F-85F2-2A9BCE781604}">
+
+    <Package
+        InstallerVersion="500"
+        Compressed="yes"
+        InstallScope="perMachine"
+        Description="Use an Android phone as a Windows virtual camera" />
+
+    <MajorUpgrade
+        AllowSameVersionUpgrades="yes"
+        DowngradeErrorMessage="A newer version of TakaCam is already installed." />
+    <Media Id="1" Cabinet="PhoneCamLink.cab" EmbedCab="yes" />
+
+    <Property Id="ARPPRODUCTICON" Value="PhoneCamIcon" />
+    <Property Id="ARPINSTALLLOCATION" Value="[INSTALLDIR]" />
+    <Icon Id="PhoneCamIcon" SourceFile="$(var.AppIcon)" />
+
+    <!--
+      Windows Installer intentionally reports VersionNT/VersionNT64 as 603 on
+      current Windows releases for compatibility. Read the real build number
+      so Windows 11 can be distinguished from Windows 10.
+    -->
+    <Property Id="WINDOWSBUILDNUMBER">
+      <RegistrySearch
+          Id="WindowsCurrentBuildNumber"
+          Root="HKLM"
+          Key="SOFTWARE\Microsoft\Windows NT\CurrentVersion"
+          Name="CurrentBuildNumber"
+          Type="raw"
+          Win64="yes" />
+    </Property>
+
+    <Condition Message="TakaCam requires 64-bit Windows 11 (build 22000 or newer).">
+      Installed OR (VersionNT64 AND WINDOWSBUILDNUMBER &gt;= 22000)
+    </Condition>
+
+    <Directory Id="TARGETDIR" Name="SourceDir">
+      <Directory Id="ProgramFiles64Folder">
+        <Directory Id="INSTALLDIR" Name="TakaCam">
+          <Component
+              Id="VirtualCameraRegistration"
+              Guid="{F4EB17D1-BF61-4E96-8A3A-F76734DFDD42}"
+              Win64="yes">
+            <RegistryValue
+                Root="HKLM"
+                Key="Software\Classes\CLSID\{8A3E6F2A-7C41-4E95-A9B8-12D4F6C0735E}"
+                Type="string"
+                Value="PhoneCam Link Virtual Camera Source"
+                KeyPath="yes" />
+            <RegistryValue
+                Root="HKLM"
+                Key="Software\Classes\CLSID\{8A3E6F2A-7C41-4E95-A9B8-12D4F6C0735E}\InprocServer32"
+                Type="string"
+                Value="[INSTALLDIR]PhoneCamSource.dll" />
+            <RegistryValue
+                Root="HKLM"
+                Key="Software\Classes\CLSID\{8A3E6F2A-7C41-4E95-A9B8-12D4F6C0735E}\InprocServer32"
+                Name="ThreadingModel"
+                Type="string"
+                Value="Both" />
+          </Component>
+        </Directory>
+      </Directory>
+
+      <Directory Id="ProgramMenuFolder">
+        <Directory Id="PhoneCamProgramMenu" Name="TakaCam">
+          <Component
+              Id="PhoneCamStartMenuShortcut"
+              Guid="{43C95718-2573-4AF8-A1F9-39F95D504DF6}"
+              Win64="yes">
+            <Shortcut
+                Id="PhoneCamShortcut"
+                Name="TakaCam"
+                Description="Use an Android phone as a webcam"
+                Target="[INSTALLDIR]TakaCam.exe" Icon="PhoneCamIcon"
+                WorkingDirectory="INSTALLDIR" />
+            <Shortcut
+                Id="PhoneCamUninstallShortcut"
+                Name="Uninstall TakaCam"
+                Description="Remove TakaCam from this PC"
+                Target="[System64Folder]msiexec.exe"
+                Arguments="/x [ProductCode]" />
+            <RemoveFolder Id="RemovePhoneCamProgramMenu" On="uninstall" />
+            <RegistryValue
+                Root="HKLM"
+                Key="Software\TakaCam"
+                Name="Installed"
+                Type="integer"
+                Value="1"
+                KeyPath="yes" />
+          </Component>
+        </Directory>
+      </Directory>
+    </Directory>
+
+    <Feature Id="Complete" Title="TakaCam" Level="1">
+      <ComponentGroupRef Id="PhoneCamFiles" />
+      <ComponentRef Id="VirtualCameraRegistration" />
+      <ComponentRef Id="PhoneCamStartMenuShortcut" />
+    </Feature>
+  </Product>
+</Wix>

@@ -1,0 +1,55 @@
+{
+  "TakaCam": {
+    "logoAccent": "#0E6CF7",
+    "light": {
+      "background": "#F1F6FF",
+      "surface": "#FFFFFF",
+      "text": "#101C30",
+      "mutedText": "#4F5D71",
+      "primary": {
+        "fill": "#1261DF",
+        "label": "#FFFFFF",
+        "border": null,
+        "hover": "#115DD5",
+        "pressed": "#1057C9"
+      },
+      "secondary": {
+        "fill": "#DCEAFF",
+        "label": "#164FAD",
+        "border": "#315FAC",
+        "hover": "#D2E2FB",
+        "pressed": "#CADCF8"
+      },
+      "focusRing": "#164FAD",
+      "disabled": {
+        "fill": "#E9EBEC",
+        "label": "#536072"
+      }
+    },
+    "dark": {
+      "background": "#0C1422",
+      "surface": "#141F32",
+      "text": "#F7F9FF",
+      "mutedText": "#BEC7D6",
+      "primary": {
+        "fill": "#86B6FF",
+        "label": "#0B172B",
+        "border": null,
+        "hover": "#8BB9FF",
+        "pressed": "#92BDFF"
+      },
+      "secondary": {
+        "fill": "#1A3253",
+        "label": "#ABCFFF",
+        "border": "#79A7EF",
+        "hover": "#213A5C",
+        "pressed": "#274062"
+      },
+      "focusRing": "#ABCFFF",
+      "disabled": {
+        "fill": "#283344",
+        "label": "#B9C0D0"
+      }
+    }
+  }
+}

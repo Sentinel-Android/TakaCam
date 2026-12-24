@@ -1,0 +1,15 @@
+{
+  "version": "1.1.30+34",
+  "baseline": "fix14 scan-recovery",
+  "baselineSourceInputs": 130,
+  "baselineMismatchAfterAllowingOnlyVersionUpdate": [],
+  "flutterAnalysis": "clean",
+  "flutterTests": 71,
+  "diagnosticCoreTests": 18,
+  "androidBuild": "release succeeded",
+  "apkIntegrity": "signature continuity, CRC, six native libraries and 16 KB alignment passed",
+  "windowsBuild": "Linux cross-built preview; matching Flutter debug engine; retained verified virtual-camera components",
+  "msiPayload": "53 files match built bundle; 10 PE files and runtime imports verified",
+  "deviceRuntimeTestPerformed": false,
+  "brandingChanged": false
+}
